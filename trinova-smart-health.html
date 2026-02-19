@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Trinova Smart Health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple-900: #1a0a3b;
+    --purple-800: #2d1060;
+    --purple-700: #4c1d95;
+    --purple-600: #5b21b6;
+    --purple-500: #6d28d9;
+    --purple-400: #7c3aed;
+    --purple-300: #8b5cf6;
+    --purple-200: #c4b5fd;
+    --purple-100: #ede9fe;
+    --purple-50:  #f5f3ff;
+    --bg: #f0edf8;
+    --bg2: #e8e3f5;
+    --white: #ffffff;
+    --text-primary: #1a0a3b;
+    --text-secondary: #5b4a7a;
+    --text-muted: #9b8ec4;
+    --border: rgba(109,40,217,0.15);
+    --card-bg: rgba(255,255,255,0.85);
+    --shadow: 0 4px 32px rgba(93,33,211,0.10);
+    --shadow-lg: 0 16px 64px rgba(93,33,211,0.18);
+    --radius: 20px;
+    --radius-sm: 12px;
+    --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── PAGE SYSTEM ─── */
+  .page {
+    display: none;
+    min-height: 100vh;
+    animation: fadeSlideIn 0.55s cubic-bezier(0.4,0,0.2,1) forwards;
+  }
+  .page.active { display: block; }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeSlideOut {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(-18px); }
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 68px;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Sora', sans-serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: var(--purple-600);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .nav-logo-icon svg { width: 20px; height: 20px; }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 6px;
+    list-style: none;
+  }
+
+  .nav-links li a, .nav-links li span {
+    padding: 7px 18px;
+    border-radius: 40px;
+    font-size: 14px; font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: block;
+  }
+
+  .nav-links li a:hover, .nav-links li span:hover {
+    background: var(--purple-100);
+    color: var(--purple-600);
+  }
+
+  .nav-links li.active a, .nav-links li.active span {
+    color: var(--purple-600);
+    font-weight: 600;
+    border-bottom: 2px solid var(--purple-500);
+    border-radius: 0;
+    padding-bottom: 5px;
+  }
+
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+
+  .nav-btn-ghost {
+    padding: 8px 20px;
+    border: 1.5px solid var(--purple-300);
+    border-radius: 40px;
+    background: transparent;
+    color: var(--purple-600);
+    font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+
+  .nav-btn-ghost:hover { background: var(--purple-100); }
+
+  .nav-btn-primary {
+    padding: 8px 22px;
+    background: var(--purple-600);
+    border: none; border-radius: 40px;
+    color: white; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+
+  .nav-btn-primary:hover { background: var(--purple-500); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(109,40,217,0.35); }
+
+  .nav-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--purple-200);
+    border: 2px solid var(--purple-300);
+    overflow: hidden; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--purple-700);
+  }
+
+  .nav-bell {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--purple-100);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .nav-bell:hover { background: var(--purple-200); }
+
+  .notif-dot {
+    position: absolute; top: 6px; right: 6px;
+    width: 8px; height: 8px;
+    background: #ef4444; border-radius: 50%;
+    border: 2px solid white;
+  }
+
+  /* ─── BUTTONS ─── */
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 28px;
+    background: var(--purple-600);
+    color: white; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    border: none; border-radius: 40px;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .btn-primary:hover { background: var(--purple-500); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(109,40,217,0.4); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 26px;
+    background: transparent;
+    color: var(--purple-600);
+    border: 1.5px solid var(--purple-300);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    border-radius: 40px;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .btn-outline:hover { background: var(--purple-100); border-color: var(--purple-400); }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .card:hover { box-shadow: var(--shadow-lg); }
+
+  /* ─── BADGE ─── */
+  .badge {
+    display: inline-flex; align-items: center;
+    padding: 3px 10px;
+    border-radius: 40px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .badge-green { background: #dcfce7; color: #16a34a; }
+  .badge-purple { background: var(--purple-100); color: var(--purple-700); }
+  .badge-red { background: #fee2e2; color: #dc2626; }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /* PAGE 1: LANDING / NFC SCAN                 */
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  #page-landing {
+    background: var(--purple-50);
+  }
+
+  #page-landing nav {
+    background: rgba(245,243,255,0.9);
+  }
+
+  .landing-hero {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 80px 24px 60px;
+    text-align: center;
+  }
+
+  .landing-hero h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 800;
+    color: var(--purple-900);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .landing-hero p {
+    font-size: 17px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 420px;
+    margin: 0 auto 52px;
+  }
+
+  /* NFC Scan Circle */
+  .nfc-container {
+    position: relative;
+    width: 300px; height: 300px;
+    margin: 0 auto 32px;
+    cursor: pointer;
+  }
+
+  .nfc-outer {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #ddd6fe, #c4b5fd 60%, #a78bfa);
+    opacity: 0.45;
+    animation: nfcPulse 2.5s ease-in-out infinite;
+  }
+
+  .nfc-middle {
+    position: absolute; inset: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #ede9fe, #ddd6fe);
+    box-shadow: 0 8px 40px rgba(109,40,217,0.25);
+  }
+
+  .nfc-inner {
+    position: absolute; inset: 90px;
+    border-radius: 50%;
+    background: var(--purple-600);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 24px rgba(109,40,217,0.5);
+    transition: all 0.3s;
+  }
+
+  .nfc-container:hover .nfc-inner {
+    background: var(--purple-500);
+    transform: scale(1.08);
+    box-shadow: 0 8px 36px rgba(109,40,217,0.6);
+  }
+
+  .nfc-inner svg { width: 42px; height: 42px; color: white; }
+
+  @keyframes nfcPulse {
+    0%, 100% { transform: scale(1); opacity: 0.45; }
+    50% { transform: scale(1.06); opacity: 0.6; }
+  }
+
+  .nfc-label {
+    font-family: 'Sora', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--purple-600);
+    margin-top: 18px;
+  }
+
+  .nfc-status {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; color: var(--purple-500);
+    margin-top: 12px;
+    font-weight: 500;
+  }
+
+  .nfc-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--purple-400);
+    animation: blink 1.4s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .landing-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px; margin: 64px auto 0;
+    padding: 0 24px;
+  }
+
+  .landing-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 24px 24px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .landing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .lcard-icon {
+    width: 46px; height: 46px;
+    border-radius: 13px;
+    background: var(--purple-100);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .lcard-icon svg { width: 22px; height: 22px; color: var(--purple-600); }
+
+  .landing-card h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 16px; font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+  }
+
+  .landing-card p {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.55;
+  }
+
+  .landing-card a {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-top: 16px;
+    font-size: 13px; font-weight: 600;
+    color: var(--purple-600);
+    text-decoration: none;
+    cursor: pointer;
+    transition: gap 0.2s;
+  }
+
+  .landing-card:hover a { gap: 8px; }
+
+  .landing-footer-badges {
+    display: flex; align-items: center; justify-content: center; gap: 36px;
+    padding: 60px 24px 48px;
+    flex-wrap: wrap;
+  }
+
+  .footer-badge {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+  }
+
+  .footer-badge svg { width: 16px; height: 16px; color: var(--purple-500); }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /* PAGE 2: DASHBOARD                          */
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  #page-dashboard { background: var(--bg); }
+
+  .dashboard-body {
+    max-width: 1140px; margin: 0 auto;
+    padding: 40px 32px 60px;
+  }
+
+  .profile-card {
+    display: flex; align-items: center; gap: 24px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+  }
+
+  .profile-avatar {
+    position: relative;
+    width: 76px; height: 76px; border-radius: 50%;
+    overflow: hidden; border: 3px solid var(--purple-200);
+    flex-shrink: 0;
+  }
+
+  .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  .avatar-online {
+    position: absolute; bottom: 4px; right: 4px;
+    width: 14px; height: 14px;
+    background: #22c55e; border-radius: 50%;
+    border: 2px solid white;
+  }
+
+  .profile-info h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .profile-meta {
+    display: flex; gap: 22px;
+    font-size: 13px; color: var(--text-secondary);
+  }
+
+  .profile-meta span { display: flex; align-items: center; gap: 6px; }
+  .profile-meta svg { width: 14px; height: 14px; }
+
+  .profile-card .btn-primary { margin-left: auto; flex-shrink: 0; }
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 17px; font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  /* Chart */
+  .chart-card {
+    background: white; border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 28px; box-shadow: var(--shadow);
+  }
+
+  .chart-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .chart-label { font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+
+  .chart-value {
+    font-family: 'Sora', sans-serif;
+    font-size: 36px; font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .chart-change {
+    font-size: 13px; font-weight: 600; color: #ef4444;
+    margin-left: 8px;
+  }
+
+  .chart-tabs {
+    display: flex; gap: 4px;
+    background: var(--purple-50);
+    border-radius: 40px; padding: 4px;
+  }
+
+  .chart-tab {
+    padding: 6px 16px;
+    font-size: 13px; font-weight: 600;
+    border-radius: 40px; cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-muted); border: none; background: transparent;
+  }
+
+  .chart-tab.active {
+    background: var(--purple-600); color: white;
+  }
+
+  .chart-like {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--purple-600);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .chart-like:hover { background: var(--purple-500); transform: scale(1.08); }
+
+  /* SVG Chart */
+  .chart-svg-wrap { overflow: hidden; border-radius: 12px; }
+  .chart-svg-wrap svg { display: block; }
+
+  .chart-times {
+    display: flex; justify-content: space-between;
+    padding: 10px 0 0;
+    font-size: 11px; color: var(--text-muted);
+  }
+
+  /* Documents */
+  .docs-card {
+    background: white; border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 28px; box-shadow: var(--shadow);
+  }
+
+  .doc-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(109,40,217,0.08);
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+
+  .doc-item:last-of-type { border-bottom: none; }
+  .doc-item:hover { background: var(--purple-50); border-radius: 10px; padding-left: 8px; }
+
+  .doc-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: #fee2e2;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .doc-info { flex: 1; min-width: 0; }
+  .doc-info h4 { font-size: 14px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .doc-info span { font-size: 12px; color: var(--text-muted); }
+
+  .doc-download {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--purple-100); border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s; color: var(--purple-600);
+  }
+
+  .doc-download:hover { background: var(--purple-600); color: white; }
+
+  .docs-view-all {
+    text-align: center; margin-top: 16px;
+  }
+
+  .docs-view-all a {
+    font-size: 13px; font-weight: 600;
+    color: var(--purple-600);
+    cursor: pointer; text-decoration: none;
+  }
+
+  .upload-cta {
+    background: var(--purple-700);
+    border-radius: var(--radius-sm);
+    padding: 20px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 20px;
+    gap: 16px;
+  }
+
+  .upload-cta-text h4 { font-size: 15px; font-weight: 700; color: white; margin-bottom: 4px; }
+  .upload-cta-text p { font-size: 12px; color: var(--purple-200); }
+
+  .upload-cta .btn-primary {
+    background: white; color: var(--purple-700); white-space: nowrap; flex-shrink: 0;
+  }
+
+  .upload-cta .btn-primary:hover { background: var(--purple-100); }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /* PAGE 3: DEVICES / SCANNING                 */
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  #page-devices { background: var(--purple-50); }
+
+  .scan-body {
+    max-width: 700px; margin: 0 auto;
+    padding: 60px 24px 80px;
+    text-align: center;
+  }
+
+  /* Big scan circle */
+  .scan-circle-wrap {
+    position: relative;
+    width: 340px; height: 340px;
+    margin: 0 auto 40px;
+  }
+
+  .scan-ring {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--purple-200);
+    animation: scanRotate 6s linear infinite;
+  }
+
+  .scan-ring::before {
+    content: '';
+    position: absolute; top: -3px; left: 50%;
+    transform: translateX(-50%);
+    width: 8px; height: 8px;
+    background: var(--purple-500);
+    border-radius: 50%;
+  }
+
+  @keyframes scanRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .scan-circle-outer {
+    position: absolute; inset: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #ede9fe, #ddd6fe 80%);
+  }
+
+  .scan-circle-inner {
+    position: absolute; inset: 90px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 8px 36px rgba(109,40,217,0.2);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .scan-icon-box {
+    width: 70px; height: 70px;
+    background: var(--purple-700);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .scan-icon-box svg { width: 36px; height: 36px; color: white; }
+
+  .scan-pulse-ring {
+    position: absolute; inset: 55px;
+    border-radius: 50%;
+    border: 1.5px solid var(--purple-300);
+    animation: pulsing 2s ease-in-out infinite;
+  }
+
+  .scan-pulse-ring:nth-child(2) {
+    inset: 20px;
+    animation-delay: 0.5s;
+    opacity: 0.5;
+  }
+
+  @keyframes pulsing {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.04); opacity: 0.2; }
+  }
+
+  .scan-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 30px; font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+  }
+
+  .scan-subtitle {
+    font-size: 16px; color: var(--text-secondary);
+    line-height: 1.55; margin-bottom: 40px;
+  }
+
+  /* Progress bar */
+  .progress-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    text-align: left;
+    max-width: 480px; margin: 0 auto;
+    box-shadow: var(--shadow);
+  }
+
+  .progress-header {
+    display: flex; justify-content: space-between;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--purple-600); margin-bottom: 12px;
+  }
+
+  .progress-bar-track {
+    height: 8px; background: var(--purple-100);
+    border-radius: 40px; overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%; background: var(--purple-600);
+    border-radius: 40px;
+    animation: fillProgress 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes fillProgress {
+    0% { width: 30%; }
+    100% { width: 95%; }
+  }
+
+  .progress-status {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 12px;
+    font-size: 13px; color: var(--text-muted);
+  }
+
+  .spin-icon {
+    animation: spin 1.2s linear infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .scan-cancel {
+    display: block; margin: 28px auto 0;
+    font-size: 14px; font-weight: 500;
+    color: var(--text-muted); cursor: pointer;
+    background: none; border: none;
+    transition: color 0.2s;
+  }
+
+  .scan-cancel:hover { color: var(--text-secondary); }
+
+  .device-footer {
+    display: flex; gap: 36px; justify-content: center;
+    padding: 40px 24px 0;
+    flex-wrap: wrap;
+  }
+
+  .device-footer-badge {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.07em;
+    color: var(--text-muted); border-left: 2px solid var(--purple-200);
+    padding-left: 14px;
+  }
+
+  .device-footer-badge:first-child { border-left: none; padding-left: 0; }
+  .device-footer-badge svg { width: 14px; height: 14px; color: var(--purple-500); }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /* PAGE 4: SECURITY SETTINGS                  */
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  #page-security { background: var(--bg); }
+
+  .security-body {
+    max-width: 1000px; margin: 0 auto;
+    padding: 44px 32px 80px;
+  }
+
+  .security-body h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: 26px; font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .security-body > p {
+    font-size: 14px; color: var(--text-secondary);
+    margin-bottom: 36px; max-width: 500px;
+  }
+
+  .security-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px; margin-bottom: 20px;
+  }
+
+  .sec-card {
+    background: white; border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  .sec-card-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .sec-card-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: var(--purple-100);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .sec-card-icon svg { width: 20px; height: 20px; color: var(--purple-600); }
+
+  .sec-card h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 16px; font-weight: 700;
+  }
+
+  .sec-card > p {
+    font-size: 13px; color: var(--text-secondary);
+    line-height: 1.55; margin-bottom: 18px;
+  }
+
+  /* Toggle */
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--purple-50);
+    border-radius: 12px; padding: 12px 16px;
+    margin-bottom: 18px;
+  }
+
+  .toggle-info h4 { font-size: 13px; font-weight: 600; }
+  .toggle-info p { font-size: 11px; color: #22c55e; font-weight: 600; margin-top: 2px; }
+
+  .toggle-switch {
+    position: relative;
+    width: 46px; height: 26px;
+    flex-shrink: 0;
+  }
+
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+
+  .toggle-slider {
+    position: absolute; inset: 0;
+    background: var(--purple-600);
+    border-radius: 40px; cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 20px; height: 20px;
+    left: 3px; top: 3px;
+    background: white; border-radius: 50%;
+    transition: 0.3s;
+    transform: translateX(20px);
+  }
+
+  .biometric-list { list-style: none; }
+
+  .biometric-list li {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(109,40,217,0.08);
+    font-size: 13px;
+  }
+
+  .biometric-list li:last-child { border-bottom: none; }
+
+  .biometric-list a {
+    font-size: 12px; font-weight: 700;
+    color: var(--purple-600); cursor: pointer;
+    text-decoration: none;
+  }
+
+  .biometric-list a.remove { color: #ef4444; }
+
+  /* Password form */
+  .password-form {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px; margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.07em; color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .form-group input {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--text-secondary);
+    background: white; outline: none;
+    transition: border-color 0.2s;
+    letter-spacing: 0.2em;
+  }
+
+  .form-group input:focus { border-color: var(--purple-400); }
+
+  .password-actions { display: flex; justify-content: flex-end; }
+
+  /* Sessions */
+  .session-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(109,40,217,0.08);
+  }
+
+  .session-item:last-child { border-bottom: none; }
+
+  .session-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--purple-700);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .session-icon svg { width: 18px; height: 18px; color: white; }
+
+  .session-info { flex: 1; min-width: 0; }
+  .session-info h4 { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .session-info p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .session-status { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .session-revoke { font-size: 12px; font-weight: 700; color: var(--purple-600); cursor: pointer; background: none; border: none; }
+
+  .sessions-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .logout-all {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600; color: var(--purple-600);
+    cursor: pointer; background: none; border: none;
+  }
+
+  /* Audit log */
+  .audit-table { width: 100%; border-collapse: collapse; }
+
+  .audit-table thead th {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.07em;
+    color: var(--text-muted); text-align: left;
+    padding: 0 0 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .audit-table tbody td {
+    padding: 14px 0; font-size: 13px;
+    border-bottom: 1px solid rgba(109,40,217,0.07);
+    vertical-align: top;
+  }
+
+  .audit-table tbody tr:last-child td { border-bottom: none; }
+
+  .audit-event h4 { font-weight: 600; font-size: 13px; }
+  .audit-event p { font-size: 11px; margin-top: 2px; font-weight: 600; }
+  .audit-event .success { color: #22c55e; }
+  .audit-event .action { color: var(--purple-500); }
+  .audit-event .fail { color: #ef4444; }
+
+  .audit-ts { font-size: 12px; color: var(--text-muted); text-align: right; white-space: nowrap; }
+
+  .view-history {
+    text-align: center; margin-top: 20px;
+    font-size: 13px; font-weight: 600;
+    color: var(--purple-600); cursor: pointer;
+  }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    text-align: center; padding: 28px;
+    font-size: 12px; color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  /* ─── TOAST ─── */
+  #toast {
+    position: fixed; bottom: 32px; right: 32px;
+    background: var(--purple-800);
+    color: white; border-radius: 12px;
+    padding: 14px 20px; font-size: 14px; font-weight: 500;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+    z-index: 999; max-width: 280px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* Utility */
+  .mt-20 { margin-top: 20px; }
+  .full-card { grid-column: 1 / -1; }
+
+  /* Scroll animation for cards */
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .landing-cards { grid-template-columns: 1fr; }
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .security-row { grid-template-columns: 1fr; }
+    .password-form { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- PAGE 1: LANDING / NFC SCAN                 -->
+<!-- ════════════════════════════════════════════ -->
+<div id="page-landing" class="page active">
+  <nav>
+    <div class="nav-logo" onclick="navigateTo('landing')">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      Trinova
+    </div>
+    <ul class="nav-links">
+      <li><span onclick="navigateTo('dashboard')">Dashboard</span></li>
+      <li><span onclick="navigateTo('dashboard')">Reports</span></li>
+      <li><span onclick="navigateTo('landing')">Support</span></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-btn-ghost" onclick="navigateTo('dashboard')">Login</button>
+      <button class="nav-btn-primary" onclick="navigateTo('dashboard')">Get Started</button>
+    </div>
+  </nav>
+
+  <div class="landing-hero">
+    <h1>Secure NFC Health Scan</h1>
+    <p>Hold your health device or card near your computer's scanner to instantly sync medical records.</p>
+
+    <div class="nfc-container" onclick="navigateTo('devices')">
+      <div class="nfc-outer"></div>
+      <div class="nfc-middle"></div>
+      <div class="nfc-inner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+          <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+          <circle cx="12" cy="12" r="2"/><path d="M9.5 9.5s-.5 2 2.5 2.5"/><path d="M14.5 9.5s.5 2-2.5 2.5"/>
+          <path d="M7.5 7.5s-2 4 4.5 5 4.5-5 4.5-5"/>
+        </svg>
+      </div>
+      <div class="nfc-label" style="position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:200px;text-align:center;">INITIATE SCAN</div>
+    </div>
+
+    <div class="nfc-status">
+      <div class="nfc-dot"></div>
+      Device Ready: Waiting for Signal...
+    </div>
+  </div>
+
+  <div class="landing-cards">
+    <div class="landing-card reveal" onclick="navigateTo('dashboard')">
+      <div class="lcard-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <h3>Scan History</h3>
+      <p>Review your recent medical data synchronizations and view timestamps of all successful scans.</p>
+      <a onclick="navigateTo('dashboard')">View Activity →</a>
+    </div>
+
+    <div class="landing-card reveal" style="transition-delay:0.1s" onclick="navigateTo('dashboard')">
+      <div class="lcard-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <h3>Account Details</h3>
+      <p>Manage your personal health profile, update biometric credentials, and verify your ID status.</p>
+      <a onclick="navigateTo('dashboard')">Manage Profile →</a>
+    </div>
+
+    <div class="landing-card reveal" style="transition-delay:0.2s" onclick="navigateTo('security')">
+      <div class="lcard-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Security Settings</h3>
+      <p>Configure 256-bit encryption levels, biometric locks, and privacy sharing permissions.</p>
+      <a onclick="navigateTo('security')">Security Center →</a>
+    </div>
+  </div>
+
+  <div class="landing-footer-badges">
+    <div class="footer-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      HIPAA COMPLIANT
+    </div>
+    <div class="footer-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      END-TO-END ENCRYPTED
+    </div>
+    <div class="footer-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="9 12 12 15 22 4"/></svg>
+      ISO 27001 CERTIFIED
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    TRINOVA &nbsp;·&nbsp; © 2024 Smart Health Inc. All rights reserved. &nbsp;·&nbsp;
+    <a href="#" style="color:inherit">Privacy Policy</a> &nbsp;·&nbsp;
+    <a href="#" style="color:inherit">Terms of Service</a> &nbsp;·&nbsp;
+    <a href="#" style="color:inherit">GDPR Settings</a>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- PAGE 2: DASHBOARD                          -->
+<!-- ════════════════════════════════════════════ -->
+<div id="page-dashboard" class="page">
+  <nav>
+    <div class="nav-logo" onclick="navigateTo('landing')">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      Trinova Smart Health
+    </div>
+    <ul class="nav-links">
+      <li class="active"><span onclick="navigateTo('dashboard')">Dashboard</span></li>
+      <li><span onclick="navigateTo('devices')">Devices</span></li>
+      <li><span onclick="navigateTo('dashboard')">Insights</span></li>
+      <li><span onclick="navigateTo('security')">Settings</span></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-bell">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple-600)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="notif-dot"></div>
+      </button>
+      <div class="nav-avatar">A</div>
+    </div>
+  </nav>
+
+  <div class="dashboard-body">
+    <!-- Profile Card -->
+    <div class="profile-card reveal">
+      <div class="profile-avatar">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#6d28d9,#a78bfa);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:24px;font-weight:800;color:white;">A</div>
+        <div class="avatar-online"></div>
+      </div>
+      <div class="profile-info">
+        <h2>Alex Sterling</h2>
+        <div class="profile-meta">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Age: 34
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Blood Type: O+
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            ID: TSH-99283
+          </span>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="showToast('Profile editor coming soon!')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Edit Profile
+      </button>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- Health Chart -->
+      <div>
+        <div class="chart-card reveal">
+          <div class="chart-header">
+            <div>
+              <div class="chart-label">Heart Rate Variability (BPM)</div>
+              <div style="display:flex;align-items:baseline;gap:0">
+                <span class="chart-value">72 BPM</span>
+                <span class="chart-change">↘ -2%</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px">
+              <div class="chart-tabs">
+                <button class="chart-tab active" onclick="setTab(this)">1D</button>
+                <button class="chart-tab" onclick="setTab(this)">1W</button>
+                <button class="chart-tab" onclick="setTab(this)">1M</button>
+              </div>
+              <button class="chart-like">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="white" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="chart-svg-wrap">
+            <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:180px">
+              <defs>
+                <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#6d28d9" stop-opacity="0"/>
+                </linearGradient>
+                <clipPath id="anim-clip"><rect x="0" y="0" width="0" height="180"><animate attributeName="width" from="0" to="600" dur="1.5s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/></rect></clipPath>
+              </defs>
+              <path d="M0,140 C50,140 80,90 120,80 C160,70 180,110 220,100 C260,90 280,60 330,50 C380,40 400,80 450,70 C500,60 540,40 600,30" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linecap="round" clip-path="url(#anim-clip)"/>
+              <path d="M0,140 C50,140 80,90 120,80 C160,70 180,110 220,100 C260,90 280,60 330,50 C380,40 400,80 450,70 C500,60 540,40 600,30 L600,180 L0,180 Z" fill="url(#chartGrad)" clip-path="url(#anim-clip)"/>
+              <circle cx="220" cy="100" r="5" fill="#6d28d9" opacity="0.9"/>
+              <circle cx="330" cy="50" r="5" fill="#6d28d9" opacity="0.9"/>
+              <circle cx="450" cy="70" r="5" fill="#6d28d9" opacity="0.9"/>
+            </svg>
+          </div>
+
+          <div class="chart-times">
+            <span>12AM</span><span>4AM</span><span>8AM</span><span>12PM</span><span>4PM</span><span>8PM</span><span>12AM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Documents Panel -->
+      <div>
+        <div class="docs-card reveal" style="transition-delay:0.15s">
+          <div class="section-title">
+            Medical Documents
+          </div>
+
+          <ul class="biometric-list" style="list-style:none">
+            <li class="doc-item">
+              <div class="doc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ef4444"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8" fill="none" stroke="white" stroke-width="1.5"/></svg></div>
+              <div class="doc-info">
+                <h4>MRI_Spine_2023.pdf</h4>
+                <span>Uploaded Oct 12, 2023</span>
+              </div>
+              <button class="doc-download" onclick="showToast('Downloading MRI_Spine_2023.pdf...')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+            </li>
+            <li class="doc-item">
+              <div class="doc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ef4444"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8" fill="none" stroke="white" stroke-width="1.5"/></svg></div>
+              <div class="doc-info">
+                <h4>Blood_Work_Oct.pdf</h4>
+                <span>Uploaded Oct 05, 2023</span>
+              </div>
+              <button class="doc-download" onclick="showToast('Downloading Blood_Work_Oct.pdf...')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+            </li>
+            <li class="doc-item">
+              <div class="doc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ef4444"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8" fill="none" stroke="white" stroke-width="1.5"/></svg></div>
+              <div class="doc-info">
+                <h4>Cardiology_Report.pdf</h4>
+                <span>Uploaded Sep 28, 2023</span>
+              </div>
+              <button class="doc-download" onclick="showToast('Downloading Cardiology_Report.pdf...')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+            </li>
+            <li class="doc-item">
+              <div class="doc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ef4444"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8" fill="none" stroke="white" stroke-width="1.5"/></svg></div>
+              <div class="doc-info">
+                <h4>Vaccination_Record.pdf</h4>
+                <span>Uploaded Aug 14, 2023</span>
+              </div>
+              <button class="doc-download" onclick="showToast('Downloading Vaccination_Record.pdf...')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+            </li>
+          </ul>
+
+          <div class="docs-view-all"><a onclick="showToast('Loading all documents...')">View All Documents</a></div>
+
+          <div class="upload-cta">
+            <div class="upload-cta-text">
+              <h4>Have a new scan?</h4>
+              <p>Upload it now to your records</p>
+            </div>
+            <button class="btn-primary" onclick="showToast('Upload dialog opening...')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Upload
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">© 2023 Trinova Smart Health. Secure HIPAA Compliant Storage.</footer>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- PAGE 3: DEVICES / SCANNING                 -->
+<!-- ════════════════════════════════════════════ -->
+<div id="page-devices" class="page">
+  <nav>
+    <div class="nav-logo" onclick="navigateTo('landing')">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      Trinova Smart Health
+    </div>
+    <ul class="nav-links">
+      <li><span onclick="navigateTo('dashboard')">Dashboard</span></li>
+      <li class="active"><span onclick="navigateTo('devices')">Devices</span></li>
+      <li><span onclick="navigateTo('dashboard')">Insights</span></li>
+      <li><span onclick="navigateTo('security')">Settings</span></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-bell">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple-600)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="notif-dot"></div>
+      </button>
+      <div class="nav-avatar">A</div>
+    </div>
+  </nav>
+
+  <div class="scan-body">
+    <div class="scan-circle-wrap">
+      <div class="scan-ring"></div>
+      <div class="scan-pulse-ring"></div>
+      <div class="scan-pulse-ring" style="inset:20px;animation-delay:0.5s;opacity:0.4"></div>
+      <div class="scan-circle-outer"></div>
+      <div class="scan-circle-inner">
+        <div class="scan-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="scan-title">Scanning for Device...</h2>
+    <p class="scan-subtitle">Please keep your Trinova sensor within 2<br>inches of your device's NFC reader.</p>
+
+    <div class="progress-card">
+      <div class="progress-header">
+        <span>SYNCING DATA</span>
+        <span id="pct">68%</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="pbar"></div>
+      </div>
+      <div class="progress-status">
+        <svg class="spin-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--purple-500)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        Establishing secure encrypted link...
+      </div>
+    </div>
+
+    <button class="scan-cancel" onclick="navigateTo('landing')">Cancel Scan</button>
+  </div>
+
+  <div class="device-footer">
+    <div class="device-footer-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      HIPAA COMPLIANT
+    </div>
+    <div class="device-footer-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      GDPR SECURE
+    </div>
+  </div>
+
+  <footer class="site-footer" style="margin-top:60px">
+    <a href="#" style="color:inherit">Privacy Policy</a> &nbsp;·&nbsp;
+    <a href="#" style="color:inherit">Terms of Service</a> &nbsp;·&nbsp;
+    <a href="#" style="color:inherit">Support</a>
+    &nbsp;&nbsp;&nbsp;&nbsp; © 2024 Trinova Smart Health Systems. All rights reserved.
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- PAGE 4: SECURITY SETTINGS                  -->
+<!-- ════════════════════════════════════════════ -->
+<div id="page-security" class="page">
+  <nav>
+    <div class="nav-logo" onclick="navigateTo('landing')">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      Trinova Smart Health
+    </div>
+    <ul class="nav-links">
+      <li><span onclick="navigateTo('dashboard')">Dashboard</span></li>
+      <li><span onclick="navigateTo('devices')">Devices</span></li>
+      <li><span onclick="navigateTo('dashboard')">Insights</span></li>
+      <li class="active"><span onclick="navigateTo('security')">Settings</span></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-bell">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple-600)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="notif-dot"></div>
+      </button>
+      <div class="nav-avatar">A</div>
+    </div>
+  </nav>
+
+  <div class="security-body">
+    <h1>Security Settings</h1>
+    <p>Manage your account security, biometric credentials, and active sessions to protect your personal health data.</p>
+
+    <div class="security-row">
+      <!-- MFA Card -->
+      <div class="sec-card reveal">
+        <div class="sec-card-header">
+          <div class="sec-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <h3>Multi-Factor Authentication</h3>
+        </div>
+        <p>Add an extra layer of security. We'll ask for a code when you sign in from a new device.</p>
+
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <h4>Authenticator App</h4>
+            <p>Enabled • Recommended</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <button class="btn-primary" style="width:100%;justify-content:center" onclick="showToast('Opening MFA configuration...')">Configure MFA Settings</button>
+      </div>
+
+      <!-- Biometric Card -->
+      <div class="sec-card reveal" style="transition-delay:0.1s">
+        <div class="sec-card-header">
+          <div class="sec-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4M8 6a4 4 0 0 1 8 0"/><path d="M12 10a2 2 0 0 1 0 4"/><path d="M9 22V12"/><path d="M15 22V12"/></svg>
+          </div>
+          <h3>Biometric Security</h3>
+        </div>
+        <p>Manage FaceID, TouchID, and NFC security keys for your Trinova NFC wearable and mobile app.</p>
+
+        <ul class="biometric-list">
+          <li>
+            <span>iPhone 15 Pro (FaceID)</span>
+            <a class="remove" onclick="showToast('Removing biometric device...')">Remove</a>
+          </li>
+          <li>
+            <span>Trinova NFC Ring v2</span>
+            <a onclick="showToast('Managing NFC Ring settings...')">Manage</a>
+          </li>
+        </ul>
+
+        <button class="btn-outline" style="width:100%;justify-content:center;margin-top:16px" onclick="showToast('Opening device registration...')">+ Add New Device</button>
+      </div>
+    </div>
+
+    <!-- Password Card -->
+    <div class="sec-card reveal mt-20">
+      <div class="sec-card-header">
+        <div class="sec-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3>Password Management</h3>
+      </div>
+      <div class="password-form">
+        <div class="form-group">
+          <label>CURRENT PASSWORD</label>
+          <input type="password" value="••••••••">
+        </div>
+        <div class="form-group">
+          <label>NEW PASSWORD</label>
+          <input type="password" value="••••••••">
+        </div>
+        <div class="form-group">
+          <label>CONFIRM NEW PASSWORD</label>
+          <input type="password" value="••••••••">
+        </div>
+      </div>
+      <div class="password-actions">
+        <button class="btn-primary" onclick="showToast('✓ Password updated successfully!')">Update Password</button>
+      </div>
+    </div>
+
+    <!-- Active Sessions -->
+    <div class="sec-card reveal mt-20">
+      <div class="sessions-header">
+        <div class="sec-card-header" style="margin-bottom:0">
+          <div class="sec-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Active Sessions</h3>
+        </div>
+        <button class="logout-all" onclick="showToast('Logging out of all other sessions...')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Log out of all sessions
+        </button>
+      </div>
+      <p style="font-size:13px;color:var(--text-secondary);margin:10px 0 16px">You're currently logged into these devices. Revoke any session you don't recognize.</p>
+
+      <div class="session-item">
+        <div class="session-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="session-info">
+          <h4>Chrome on macOS <span class="badge badge-green">CURRENT SESSION</span></h4>
+          <p>San Francisco, USA • IP: 192.168.1.1</p>
+        </div>
+        <span class="session-status" style="color:var(--text-muted);font-style:italic;font-size:12px">Active now</span>
+      </div>
+
+      <div class="session-item">
+        <div class="session-icon" style="background:var(--purple-500)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </div>
+        <div class="session-info">
+          <h4>iPhone 15 Pro App</h4>
+          <p>San Francisco, USA • IP: 172.56.21.9</p>
+        </div>
+        <button class="session-revoke" onclick="showToast('Session revoked.')">Revoke</button>
+      </div>
+    </div>
+
+    <!-- Security Audit Log -->
+    <div class="sec-card reveal mt-20">
+      <div class="sec-card-header">
+        <div class="sec-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h3>Security Audit Log</h3>
+      </div>
+
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>EVENT</th>
+            <th>DEVICE</th>
+            <th>LOCATION</th>
+            <th style="text-align:right">TIMESTAMP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="audit-event">
+              <h4>Successful Login</h4>
+              <p class="success">Verification complete</p>
+            </td>
+            <td style="font-size:13px;color:var(--text-secondary)">Chrome / macOS</td>
+            <td style="font-size:13px;color:var(--text-secondary)">San Francisco, US</td>
+            <td class="audit-ts">Oct 24, 2023 - 09:12 AM</td>
+          </tr>
+          <tr>
+            <td class="audit-event">
+              <h4>Password Changed</h4>
+              <p class="action">User action</p>
+            </td>
+            <td style="font-size:13px;color:var(--text-secondary)">Safari / macOS</td>
+            <td style="font-size:13px;color:var(--text-secondary)">San Francisco, US</td>
+            <td class="audit-ts">Oct 20, 2023 - 04:45 PM</td>
+          </tr>
+          <tr>
+            <td class="audit-event">
+              <h4 style="color:#ef4444">Failed Login Attempt</h4>
+              <p class="fail">Invalid password</p>
+            </td>
+            <td style="font-size:13px;color:var(--text-secondary)">Firefox / Windows</td>
+            <td style="font-size:13px;color:var(--text-secondary)">London, UK</td>
+            <td class="audit-ts">Oct 18, 2023 - 02:10 AM</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="view-history">
+        <a onclick="showToast('Loading full security history...')">View Full Security History</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">© 2023 Trinova Smart Health. Protected by enterprise-grade encryption.</footer>
+</div>
+
+<!-- Toast notification -->
+<div id="toast">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-msg"></span>
+</div>
+
+<script>
+  // ─── Navigation ───
+  const pages = {
+    landing: 'page-landing',
+    dashboard: 'page-dashboard',
+    devices: 'page-devices',
+    security: 'page-security'
+  };
+
+  function navigateTo(name) {
+    Object.values(pages).forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.remove('active');
+    });
+
+    const target = document.getElementById(pages[name]);
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Trigger reveal animations
+    setTimeout(() => triggerReveals(target), 60);
+
+    // Restart chart animation when going to dashboard
+    if (name === 'dashboard') restartChartAnim();
+
+    // Restart progress on devices
+    if (name === 'devices') animateProgress();
+  }
+
+  // ─── Reveal animations ───
+  function triggerReveals(container) {
+    const revealEls = container.querySelectorAll('.reveal');
+    revealEls.forEach((el, i) => {
+      el.classList.remove('visible');
+      const delay = parseFloat(el.style.transitionDelay || 0) * 1000 + 80;
+      setTimeout(() => el.classList.add('visible'), delay + i * 60);
+    });
+  }
+
+  // Init on load
+  triggerReveals(document.getElementById('page-landing'));
+
+  // ─── Chart tab switching ───
+  function setTab(btn) {
+    btn.closest('.chart-tabs').querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    restartChartAnim();
+  }
+
+  function restartChartAnim() {
+    const svg = document.querySelector('#page-dashboard svg');
+    if (!svg) return;
+    const clone = svg.cloneNode(true);
+    svg.parentNode.replaceChild(clone, svg);
+  }
+
+  // ─── Progress bar animation ───
+  let progInterval;
+  function animateProgress() {
+    clearInterval(progInterval);
+    let pct = 30;
+    const pbar = document.getElementById('pbar');
+    const pctEl = document.getElementById('pct');
+    if (!pbar || !pctEl) return;
+
+    pbar.style.animation = 'none';
+    pbar.style.width = pct + '%';
+
+    progInterval = setInterval(() => {
+      pct += Math.random() * 3;
+      if (pct > 100) {
+        pct = 100;
+        clearInterval(progInterval);
+        pctEl.textContent = '100%';
+        pbar.style.width = '100%';
+        setTimeout(() => {
+          showToast('✓ Device synced successfully!');
+          setTimeout(() => navigateTo('dashboard'), 1200);
+        }, 600);
+        return;
+      }
+      pctEl.textContent = Math.round(pct) + '%';
+      pbar.style.width = pct + '%';
+    }, 120);
+  }
+
+  // ─── Toast ───
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    const m = document.getElementById('toast-msg');
+    m.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+</script>
+</body>
+</html>
